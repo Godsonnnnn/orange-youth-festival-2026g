@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Authenticated users check helper
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Is the requested user matching the authenticated uid
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Support profiles setup
+    match /users/{userId} {
+      // Any authenticated event delegate can view other directories
+      allow read: if isAuthenticated();
+      
+      // Only the profile owner can register, overwrite or update accounts
+      allow create, update, delete: if isOwner(userId);
+    }
+
+    // Support user peer-to-peer networking connections
+    match /connections/{connectionId} {
+      // Connectors are viewable if current user is either the sender or the receiver
+      allow read: if isAuthenticated() && (
+        request.auth.uid == resource.data.senderId || 
+        request.auth.uid == resource.data.receiverId
+      );
+      
+      // Permit sending new connection requests if sender id matches authenticated user
+      allow create: if isAuthenticated() && request.auth.uid == request.resource.data.senderId;
+      
+      // Permit respondents to approve or reject connections
+      allow update: if isAuthenticated() && (
+        request.auth.uid == resource.data.senderId || 
+        request.auth.uid == resource.data.receiverId
+      );
+      
+      // Only the handshake sender can retract/delete request
+      allow delete: if isAuthenticated() && request.auth.uid == resource.data.senderId;
+    }
+  }
+}

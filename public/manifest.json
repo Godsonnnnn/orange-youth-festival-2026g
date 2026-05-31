@@ -1,0 +1,22 @@
+{
+  "short_name": "OYF 2026",
+  "name": "Orange Youth Festival 2026",
+  "description": "OYF 2026 Engagement, Networking, and Community Platform by YAO",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/color/192/orange.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://img.icons8.com/color/512/orange.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#FDECCE",
+  "theme_color": "#F06D01",
+  "display": "standalone",
+  "orientation": "portrait"
+}

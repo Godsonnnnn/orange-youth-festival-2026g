@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Orange Youth Festival user profile registration and settings data.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique primary user identifier." },
+        "email": { "type": "string", "description": "The user email address." },
+        "fullName": { "type": "string", "description": "The user full name." },
+        "phone": { "type": "string", "description": "The user phone number." },
+        "country": { "type": "string", "description": "The user represented country." },
+        "city": { "type": "string", "description": "The user residential city." },
+        "organization": { "type": "string", "description": "The associated organization." },
+        "position": { "type": "string", "description": "The active position or professional title." },
+        "profession": { "type": "string", "description": "The general profession name." },
+        "bio": { "type": "string", "description": "The user professional bio." },
+        "skills": { "type": "array", "description": "The list of skills." },
+        "interests": { "type": "array", "description": "The list of Agenda 2063 session and policy interests." },
+        "linkedIn": { "type": "string", "description": "The URL of the user's LinkedIn profile." },
+        "website": { "type": "string", "description": "The user external portfolio website URL." },
+        "photoURL": { "type": "string", "description": "The optimized original sized profile photo URL." },
+        "thumbnailURL": { "type": "string", "description": "The optimized thumbnail version profile image URL." },
+        "profileVisibility": { "type": "string", "enum": ["Public", "Delegates Only", "Connections Only"], "description": "Visibility scope index." },
+        "profileCompletion": { "type": "integer", "description": "Percentage profile completion computed dynamically." },
+        "hideEmail": { "type": "boolean", "description": "Visibility flag hiding email from non-connected view." },
+        "hidePhone": { "type": "boolean", "description": "Visibility flag hiding phone from non-connected view." },
+        "hideOrganization": { "type": "boolean", "description": "Visibility flag hiding organization from non-connected view." },
+        "blockedUsers": { "type": "array", "description": "The array of blocked user IDs." },
+        "createdAt": { "type": "string", "description": "The record creation timestamp." },
+        "updatedAt": { "type": "string", "description": "The record last modified timestamp." }
+      },
+      "required": ["id", "fullName", "email"]
+    },
+    "Connection": {
+      "title": "Connection",
+      "description": "Event networking connection mapping between delegates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the connection." },
+        "senderId": { "type": "string", "description": "The peer ID initiating the connector." },
+        "receiverId": { "type": "string", "description": "The recipient peer ID." },
+        "status": { "type": "string", "enum": ["pending", "connected", "rejected"], "description": "The status of the handshake connection." },
+        "createdAt": { "type": "string", "description": "The record creation timestamp." }
+      },
+      "required": ["id", "senderId", "receiverId", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Dynamic user registrations and settings directory stored on Firestore."
+    },
+    "/connections/{connectionId}": {
+      "schema": "Connection",
+      "description": "Active connection requests and approvals database collection mapped on Firestore."
+    }
+  }
+}

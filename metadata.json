@@ -1,0 +1,8 @@
+{
+  "name": "Orange Youth Festival 2026",
+  "description": "Premium event networking, community, policy lab, and exhibition platform for the Orange Youth Festival of Youth Arise Organisation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
